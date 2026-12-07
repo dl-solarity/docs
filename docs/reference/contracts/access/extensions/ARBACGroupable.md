@@ -42,6 +42,13 @@ error EmptyGroups()
 ```
 
 
+### GroupIsDefault
+
+```solidity
+error GroupIsDefault()
+```
+
+
 ## Functions info
 
 ### addUserToGroups (0xfcddfd4a)

@@ -19,6 +19,10 @@ As a convention, view and pure function are defined in the storage contract whil
 the facet itself.
 
 If you wish to add a receive() function, attach a "0x00000000" selector to a facet that has such a function.
+
+IMPORTANT:
+The `DIAMOND_STORAGE_SLOT` is the same as in the EIP-2535 reference implementation, but the storage layout differs.
+Facets built on the reference `LibDiamond` (e.g. its cut, loupe, or ownership facets) must not be added to this diamond.
 ## Enums info
 
 ### FacetAction
@@ -60,6 +64,20 @@ event DiamondCut(Diamond.Facet[] facets, address initFacet, bytes initData)
 
 ```solidity
 error FacetIsZeroAddress()
+```
+
+
+### FacetHasNoCode
+
+```solidity
+error FacetHasNoCode(address facet)
+```
+
+
+### InitFacetHasNoCode
+
+```solidity
+error InitFacetHasNoCode(address initFacet)
 ```
 
 

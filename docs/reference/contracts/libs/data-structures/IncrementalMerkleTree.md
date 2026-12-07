@@ -93,7 +93,7 @@ struct IMT {
 }
 ```
 
-InnerIMT       *
+
 ## Errors info
 
 ### NewHeightMustBeGreater
@@ -114,6 +114,13 @@ error TreeIsNotEmpty()
 
 ```solidity
 error TreeIsFull()
+```
+
+
+### HeightExceedsHardCap
+
+```solidity
+error HeightExceedsHardCap(uint256 height)
 ```
 
 
@@ -217,7 +224,7 @@ function verifyProof(
     IncrementalMerkleTree.UintIMT storage tree,
     bytes32[] memory siblings_,
     uint256 directionBits_,
-    bytes32 leaf_,
+    uint256 element_,
     bytes32 root_
 ) internal view returns (bool)
 ```
@@ -234,7 +241,7 @@ Parameters:
 | tree           | struct IncrementalMerkleTree.UintIMT | self.                                         |
 | siblings_      | bytes32[]                            | The siblings of the leaf.                     |
 | directionBits_ | uint256                              | The direction bits of the leaf.               |
-| leaf_          | bytes32                              | The leaf.                                     |
+| element_       | uint256                              | The element.                                  |
 | root_          | bytes32                              | The root hash of the tree to verify against.  |
 
 
@@ -388,7 +395,7 @@ function verifyProof(
     IncrementalMerkleTree.Bytes32IMT storage tree,
     bytes32[] memory siblings_,
     uint256 directionBits_,
-    bytes32 leaf_,
+    bytes32 element_,
     bytes32 root_
 ) internal view returns (bool)
 ```
@@ -405,7 +412,7 @@ Parameters:
 | tree           | struct IncrementalMerkleTree.Bytes32IMT | self.                                         |
 | siblings_      | bytes32[]                               | The siblings of the leaf.                     |
 | directionBits_ | uint256                                 | The direction bits of the leaf.               |
-| leaf_          | bytes32                                 | The leaf.                                     |
+| element_       | bytes32                                 | The element.                                  |
 | root_          | bytes32                                 | The root hash of the tree to verify against.  |
 
 
@@ -419,10 +426,11 @@ Return values:
 
 ```solidity
 function processProof(
+    function(bytes32) view returns (bytes32) hash1_,
     function(bytes32, bytes32) view returns (bytes32) hash2_,
     bytes32[] memory siblings_,
     uint256 directionBits_,
-    bytes32 leaf_
+    bytes32 element_
 ) internal view returns (bytes32)
 ```
 
@@ -435,10 +443,11 @@ Parameters:
 
 | Name           | Type                                              | Description                                    |
 | :------------- | :------------------------------------------------ | :--------------------------------------------- |
+| hash1_         | function (bytes32) view returns (bytes32)         | The hash function that accepts one argument.   |
 | hash2_         | function (bytes32,bytes32) view returns (bytes32) | The hash function that accepts two arguments.  |
 | siblings_      | bytes32[]                                         | The siblings of the leaf.                      |
 | directionBits_ | uint256                                           | The direction bits of the leaf.                |
-| leaf_          | bytes32                                           | The leaf.                                      |
+| element_       | bytes32                                           | The element.                                   |
 
 
 Return values:
@@ -561,7 +570,7 @@ function verifyProof(
     IncrementalMerkleTree.AddressIMT storage tree,
     bytes32[] memory siblings_,
     uint256 directionBits_,
-    bytes32 leaf_,
+    address element_,
     bytes32 root_
 ) internal view returns (bool)
 ```
@@ -578,7 +587,7 @@ Parameters:
 | tree           | struct IncrementalMerkleTree.AddressIMT | self.                                         |
 | siblings_      | bytes32[]                               | The siblings of the leaf.                     |
 | directionBits_ | uint256                                 | The direction bits of the leaf.               |
-| leaf_          | bytes32                                 | The leaf.                                     |
+| element_       | address                                 | The element.                                  |
 | root_          | bytes32                                 | The root hash of the tree to verify against.  |
 
 

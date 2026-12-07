@@ -28,6 +28,9 @@ they are not front-runnable. E.g., USDT approve should be reset first.
 IMPORTANT:
 All signer addresses must differ in their first (most significant) 8 bits
 in order to pass bloom (uniqueness) filtering.
+
+The operation hash does not include the chain id. Bridges deployed at the same address on different chains
+must have unique network names, otherwise the signatures are replayable across chains.
 ## Structs info
 
 ### ABridgeStorage

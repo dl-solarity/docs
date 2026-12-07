@@ -11,6 +11,12 @@ abstract contract AStaking is AValueDistributor, Initializable
 The Staking module
 
 Contract module for staking tokens and earning rewards based on shares.
+
+IMPORTANT
+- Fee-on-transfer and rebasing shares tokens are not supported.
+- The rewards are paid out of the contract balance and must be funded separately. If the shares token
+is the same as the rewards token, unfunded rewards are paid out of the staked tokens.
+- The rewards for the periods without any shares staked are not distributed.
 ## Structs info
 
 ### AStakingStorage

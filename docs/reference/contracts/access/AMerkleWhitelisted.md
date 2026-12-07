@@ -19,7 +19,7 @@ To validate the whitelist belonging, the tree leaf (the whitelist element) has t
 "root-construction" function together with the corresponding tree branches. The function will then check the
 roots equality. If the roots match, the element belongs to the whitelist.
 
-Note: the branch nodes are sorted numerically.
+Note: the branch nodes are sorted numerically. The `onlyWhitelisted` leaves are double hashed.
 ## Structs info
 
 ### AMerkleWhitelistedStorage

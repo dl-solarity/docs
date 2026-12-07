@@ -11,6 +11,10 @@ contract OwnableDiamond is Diamond, OwnableUpgradeable
 The Diamond standard module
 
 The Ownable preset of Diamond proxy
+
+IMPORTANT:
+The `__OwnableDiamond_init` is not access controlled and must be called in the deployment transaction,
+otherwise the ownership can be front-run.
 ## Functions info
 
 ### __OwnableDiamond_init (0x3948bfaf)

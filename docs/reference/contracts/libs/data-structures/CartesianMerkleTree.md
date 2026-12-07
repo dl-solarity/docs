@@ -140,6 +140,7 @@ struct Proof {
 	bool existence;
 	bytes32 key;
 	bytes32 nonExistenceKey;
+	bytes32[] nonExistenceChild;
 }
 ```
 
@@ -149,15 +150,16 @@ Represents the proof of a node's (non-)existence within the Cartesian Merkle tre
 
 Parameters:
 
-| Name            | Type      | Description                                                                  |
-| :-------------- | :-------- | :--------------------------------------------------------------------------- |
-| root            | bytes32   | The root hash of the Cartesian Merkle tree.                                  |
-| siblings        | bytes32[] | An array of sibling hashes can be used to get the Cartesian Merkle Root.     |
-| siblingsLength  | uint256   | The number of siblings to be used for evidence.                              |
-| directionBits   | uint256   | A path from the root to the node.                                            |
-| existence       | bool      | Indicates the presence (true) or absence (false) of the node.                |
-| key             | bytes32   | The key associated with the node.                                            |
-| nonExistenceKey | bytes32   | The non-existence key of the auxiliary node in case when existence is false. |
+| Name              | Type      | Description                                                                     |
+| :---------------- | :-------- | :------------------------------------------------------------------------------ |
+| root              | bytes32   | The root hash of the Cartesian Merkle tree.                                     |
+| siblings          | bytes32[] | An array of sibling hashes can be used to get the Cartesian Merkle Root.        |
+| siblingsLength    | uint256   | The number of siblings to be used for evidence.                                 |
+| directionBits     | uint256   | A path from the root to the node.                                               |
+| existence         | bool      | Indicates the presence (true) or absence (false) of the node.                   |
+| key               | bytes32   | The key associated with the node.                                               |
+| nonExistenceKey   | bytes32   | The non-existence key of the auxiliary node in case when existence is false.    |
+| nonExistenceChild | bytes32[] | The key and the children hashes of the auxiliary node's non-empty child if any. |
 
 ## Errors info
 

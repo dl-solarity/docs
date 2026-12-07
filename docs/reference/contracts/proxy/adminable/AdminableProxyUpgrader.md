@@ -27,7 +27,7 @@ function upgrade(
     address what_,
     address to_,
     bytes calldata data_
-) external virtual onlyOwner
+) external payable virtual onlyOwner
 ```
 
 The function to upgrade the implementation contract
@@ -37,11 +37,11 @@ an attempt to upgrade a non-proxy contract will result in revert
 
 Parameters:
 
-| Name  | Type    | Description                                                    |
-| :---- | :------ | :------------------------------------------------------------- |
-| what_ | address | the proxy contract to upgrade                                  |
-| to_   | address | the new implementation contract                                |
-| data_ | bytes   | arbitrary data the proxy will be called with after the upgrade |
+| Name  | Type    | Description                                                                              |
+| :---- | :------ | :--------------------------------------------------------------------------------------- |
+| what_ | address | the proxy contract to upgrade                                                            |
+| to_   | address | the new implementation contract                                                          |
+| data_ | bytes   | arbitrary data the proxy will be called with after the upgrade, `msg.value` is forwarded |
 
 ### getImplementation (0x15ac72ca)
 

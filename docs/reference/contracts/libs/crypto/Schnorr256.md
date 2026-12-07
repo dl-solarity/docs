@@ -45,7 +45,7 @@ function verify(
     bytes32 hashedMessage_,
     bytes memory signature_,
     bytes memory pubKey_
-) internal view returns (bool)
+) internal pure returns (bool)
 ```
 
 The function to verify the Schnorr signature.

@@ -10,6 +10,10 @@ library TxParser
 
 A library for parsing Bitcoin transactions.
 Provides functions for parsing, formatting, and transaction ID calculation
+
+IMPORTANT:
+The txid does not commit to the witness data. If the parsed witnesses are relied upon, the wtxid
+must be verified against the witness commitment of the block's coinbase transaction.
 ## Structs info
 
 ### Transaction

@@ -10,7 +10,7 @@ library AvlTree
 
 AVL Tree module
 
-This library provides implementation of three sets with dynamic `value` types:
+This library provides implementation of three maps with dynamic `value` types:
 `UintAVL`, `Bytes32AVL` and `AddressAVL`.
 
 Each element in the tree has a bytes32 `key` field to allow storing values
@@ -381,10 +381,10 @@ The function to set a custom comparator function, that will be used to build the
 
 Parameters:
 
-| Name        | Type                                             | Description                                                        |
-| :---------- | :----------------------------------------------- | :----------------------------------------------------------------- |
-| tree        | struct AvlTree.Bytes32AVL                        | self.                                                              |
-| comparator_ | function (bytes32,bytes32) view returns (int256) | The function that accepts keys and values of the nodes to compare. |
+| Name        | Type                                             | Description                                             |
+| :---------- | :----------------------------------------------- | :------------------------------------------------------ |
+| tree        | struct AvlTree.Bytes32AVL                        | self.                                                   |
+| comparator_ | function (bytes32,bytes32) view returns (int256) | The function that accepts keys of the nodes to compare. |
 
 ### insert
 
@@ -601,10 +601,10 @@ The function to set a custom comparator function, that will be used to build the
 
 Parameters:
 
-| Name        | Type                                             | Description                                                        |
-| :---------- | :----------------------------------------------- | :----------------------------------------------------------------- |
-| tree        | struct AvlTree.AddressAVL                        | self.                                                              |
-| comparator_ | function (bytes32,bytes32) view returns (int256) | The function that accepts keys and values of the nodes to compare. |
+| Name        | Type                                             | Description                                             |
+| :---------- | :----------------------------------------------- | :------------------------------------------------------ |
+| tree        | struct AvlTree.AddressAVL                        | self.                                                   |
+| comparator_ | function (bytes32,bytes32) view returns (int256) | The function that accepts keys of the nodes to compare. |
 
 ### insert
 

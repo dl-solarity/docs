@@ -10,6 +10,9 @@ library TxMerkleProof
 
 A library for verifying transaction inclusion in Bitcoin block.
 Provides functions for processing and verifying Merkle tree proofs
+
+Note: the insertion attack mitigation only detects version 1 and 2 transactions.
+Additionally check the proof length against the block's coinbase proof if 64-byte transactions are a concern.
 ## Errors info
 
 ### InvalidMerkleNode
@@ -20,6 +23,13 @@ error InvalidMerkleNode()
 
 Emitted when the concateneted hashes of the Merkle tree is a valid Bitcoin transaction.
 This error ensures that insertion attack is not possible
+### InvalidTxIndex
+
+```solidity
+error InvalidTxIndex()
+```
+
+Emitted when the transaction index does not match the proof
 ## Functions info
 
 ### verify

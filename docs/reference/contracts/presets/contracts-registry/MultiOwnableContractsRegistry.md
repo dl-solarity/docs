@@ -9,6 +9,10 @@ contract MultiOwnableContractsRegistry is AContractsRegistry, AMultiOwnable
 ```
 
 The MultiOwnable preset of ContractsRegistry
+
+IMPORTANT:
+The initialization is not access controlled and sets the caller as the owner. Initialize the registry
+in the deployment transaction, e.g. via the proxy constructor data, otherwise the initialization may be front-run.
 ## Functions info
 
 ### __MultiOwnableContractsRegistry_init (0x62fe8259)
@@ -181,6 +185,6 @@ The function to remove the contract from the registry
 
 Parameters:
 
-| Name  | Type   | Description                                        |
-| :---- | :----- | :------------------------------------------------- |
-| name_ | string | the the associative name of the contract to remove |
+| Name  | Type   | Description                                    |
+| :---- | :----- | :--------------------------------------------- |
+| name_ | string | the associative name of the contract to remove |

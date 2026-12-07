@@ -5,13 +5,27 @@
 #### License: MIT
 
 ```solidity
-abstract contract ARecoverableAccount is IAccount, Initializable, AAccountRecovery, ERC7821
+abstract contract ARecoverableAccount is IAccount, IERC1271, Initializable, AAccountRecovery, ERC7821
 ```
 
 EIP-7702/ERC-4337 Recoverable Account module
 
 A basic EIP-7702/ERC-4337 account implementation with ERC-7821 batching execution,
 ERC-4337 sponsored transactions, and ERC-7947 recoverable trusted executor.
+
+IMPORTANT:
+The initialization is not access controlled. If the EIP-7702 delegation is submitted by a relayer or
+the initialization is done in a separate transaction, the authorization can be front-run and the account
+initialized with a malicious trusted executor. Restrict the initializer, e.g. to `msg.sender == address(this)`.
+
+The EIP-7702 storage persists across delegations. The trusted executor and recovery providers stay active
+after re-delegating back to this account, and a previous `Initializable` implementation may block the initialization.
+
+The EIP-7702 account key always retains full control. The recovery replaces only the trusted executor.
+
+The recovery providers must bind the proofs to the recovery subject, as `recoverAccess` is callable by anyone.
+
+The ERC-1271 `isValidSignature` accepts only the EIP-7702 account key signatures.
 ## Structs info
 
 ### RecoverableAccountStorage
@@ -174,6 +188,32 @@ Return values:
 | Name            | Type    | Description                             |
 | :-------------- | :------ | :-------------------------------------- |
 | validationData_ | uint256 | The result of the signature validation. |
+
+### isValidSignature (0x1626ba7e)
+
+```solidity
+function isValidSignature(
+    bytes32 hash_,
+    bytes memory signature_
+) public view virtual returns (bytes4)
+```
+
+The ERC-1271 signature validation. Only the EIP-7702 account key signatures are accepted.
+
+
+Parameters:
+
+| Name       | Type    | Description                 |
+| :--------- | :------ | :-------------------------- |
+| hash_      | bytes32 | the signed hash.            |
+| signature_ | bytes   | the signature of the hash.  |
+
+
+Return values:
+
+| Name | Type   | Description                                                                 |
+| :--- | :----- | :-------------------------------------------------------------------------- |
+| [0]  | bytes4 | The ERC-1271 magic value if the signature is valid, `0xffffffff` otherwise. |
 
 ### trustedExecutor (0x39584b19)
 

@@ -10,7 +10,7 @@ library DynamicSet
 
 Dynamic Set Library
 
-This library provides implementation of two sets with dynamic data types: `BytesSet` and `StingSet`.
+This library provides implementation of two sets with dynamic data types: `BytesSet` and `StringSet`.
 The library can also be used to create sets that store custom structures via ABI encoding.
 
 ## Usage example:

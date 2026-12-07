@@ -11,9 +11,9 @@ library ECDSA384
 Cryptography module
 
 This library provides functionality for ECDSA verification over any 384-bit curve. Currently,
-this is the most efficient implementation out there, consuming ~8.9 million gas per call.
+this is the most efficient implementation out there, consuming ~6.9 million gas per call (~8.8 million after Fusaka).
 
-The approach is Strauss-Shamir double scalar multiplication with 6 bits of precompute + affine coordinates.
+The approach is Strauss-Shamir double scalar multiplication with 6 bits of precompute + Jacobian coordinates.
 ## Structs info
 
 ### Parameters

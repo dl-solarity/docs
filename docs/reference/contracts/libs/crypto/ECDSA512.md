@@ -11,9 +11,9 @@ library ECDSA512
 Cryptography module
 
 This library provides functionality for ECDSA verification over any 512-bit curve. Currently,
-this is the most efficient implementation out there, consuming ~13.6 million gas per call.
+this is the most efficient implementation out there, consuming ~8.8 million gas per call (~11.2 million after Fusaka).
 
-The approach is Strauss-Shamir double scalar multiplication with 6 bits of precompute + affine coordinates.
+The approach is Strauss-Shamir double scalar multiplication with 6 bits of precompute + Jacobian coordinates.
 ## Structs info
 
 ### Parameters

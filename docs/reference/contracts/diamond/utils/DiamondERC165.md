@@ -11,6 +11,10 @@ contract DiamondERC165 is ERC165
 The Diamond standard module
 
 DiamondERC165 - Contract implementing ERC165 interface for Diamonds
+
+IMPORTANT:
+The Diamond Cut interface support is always reported. Use this facet only with diamonds that expose
+the `diamondCut` function (e.g. `OwnableDiamond`).
 ## Functions info
 
 ### supportsInterface (0x01ffc9a7)

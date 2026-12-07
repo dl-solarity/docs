@@ -13,12 +13,12 @@ Indexed Merkle Tree Module
 Gas usage for adding and updating 100 elements to an IndexedMT with the keccak256 and poseidon hash functions is detailed below:
 
 Keccak256:
-- CMT.add - 249k
-- CMT.update - 250k
+- IndexedMT.add - 251k
+- IndexedMT.update - 251k
 
 Poseidon:
-- CMT.add - 1.13m
-- CMT.update - 1.13m
+- IndexedMT.add - 1.24m
+- IndexedMT.update - 1.24m
 
 Custom hashing functions can be provided before initialization to change how nodes and
 leaves are hashed (useful for e.g. Poseidon-based hashing in zk environments). Default
@@ -78,7 +78,7 @@ struct IndexedMT {
 	uint256 levelsCount;
 	bool isCustomHasherSet;
 	function (bytes32,bytes32) view returns (bytes32) hash2;
-	function (bytes32,bytes32,bytes32,bytes32) view returns (bytes32) hash4;
+	function (bytes32,bytes32,bytes32,bytes32,bytes32) view returns (bytes32) hash5;
 }
 ```
 
@@ -88,21 +88,21 @@ Core storage structure for the Indexed Merkle tree.
 
 Parameters:
 
-| Name              | Type                                                              | Description                                                                                 |
-| :---------------- | :---------------------------------------------------------------- | :------------------------------------------------------------------------------------------ |
-| leavesData        | struct IndexedMerkleTree.LeafData[]                               | compact storage of leaf metadata (value + pointer to next leaf).                            |
-| nodes             | mapping(uint256 => bytes32[])                                     | mapping of level => array of node hashes; level 0 is leaves, top index is root.             |
-| levelsCount       | uint256                                                           | current number of levels present in the tree (>= 1 after init).                             |
-| isCustomHasherSet | bool                                                              | true when caller provided custom hash functions before init.                                |
-| hash2             | function (bytes32,bytes32) view returns (bytes32)                 | A two-input hash function used to hash node pairs.                                          |
-| hash4             | function (bytes32,bytes32,bytes32,bytes32) view returns (bytes32) | A four-input hash function used to hash leaf metadata (active flag, idx, value, nextIndex). |
+| Name              | Type                                                                      | Description                                                                                            |
+| :---------------- | :------------------------------------------------------------------------ | :----------------------------------------------------------------------------------------------------- |
+| leavesData        | struct IndexedMerkleTree.LeafData[]                                       | compact storage of leaf metadata (value + pointer to next leaf).                                       |
+| nodes             | mapping(uint256 => bytes32[])                                             | mapping of level => array of node hashes; level 0 is leaves, top index is root.                        |
+| levelsCount       | uint256                                                                   | current number of levels present in the tree (>= 1 after init).                                        |
+| isCustomHasherSet | bool                                                                      | true when caller provided custom hash functions before init.                                           |
+| hash2             | function (bytes32,bytes32) view returns (bytes32)                         | A two-input hash function used to hash node pairs.                                                     |
+| hash5             | function (bytes32,bytes32,bytes32,bytes32,bytes32) view returns (bytes32) | A five-input hash function used to hash leaf metadata (active flag, idx, value, nextIndex, nextValue). |
 
 ### HashFunctions
 
 ```solidity
 struct HashFunctions {
 	function (bytes32,bytes32) view returns (bytes32) hash2;
-	function (bytes32,bytes32,bytes32,bytes32) view returns (bytes32) hash4;
+	function (bytes32,bytes32,bytes32,bytes32,bytes32) view returns (bytes32) hash5;
 }
 ```
 
@@ -117,6 +117,8 @@ struct Proof {
 	uint256 index;
 	bytes32 value;
 	uint256 nextLeafIndex;
+	bytes32 nextLeafValue;
+	bytes32 nonExistenceValue;
 }
 ```
 
@@ -126,14 +128,16 @@ Merkle proof returned by `getProof` and used by `verifyProof`.
 
 Parameters:
 
-| Name          | Type      | Description                                                                                       |
-| :------------ | :-------- | :------------------------------------------------------------------------------------------------ |
-| root          | bytes32   | The root hash for which this proof should verify.                                                 |
-| siblings      | bytes32[] | Array of sibling hashes used to reconstruct the root from the leaf.                               |
-| existence     | bool      | Whether the supplied index/value exists (true) or this is an exclusion proof (false).             |
-| index         | uint256   | The leaf index (position) within the leaves level used to compute the proof.                      |
-| value         | bytes32   | The stored value for the leaf referenced by `index` (or candidate value for an exclusion check).  |
-| nextLeafIndex | uint256   | For the indexed tree the leaf contains a pointer to the next leaf; used when hashing leaves.      |
+| Name              | Type      | Description                                                                                       |
+| :---------------- | :-------- | :------------------------------------------------------------------------------------------------ |
+| root              | bytes32   | The root hash for which this proof should verify.                                                 |
+| siblings          | bytes32[] | Array of sibling hashes used to reconstruct the root from the leaf.                               |
+| existence         | bool      | Whether the supplied index/value exists (true) or this is an exclusion proof (false).             |
+| index             | uint256   | The leaf index (position) within the leaves level used to compute the proof.                      |
+| value             | bytes32   | The stored value for the leaf referenced by `index` (or candidate value for an exclusion check).  |
+| nextLeafIndex     | uint256   | For the indexed tree the leaf contains a pointer to the next leaf; used when hashing leaves.      |
+| nextLeafValue     | bytes32   | The value of the next leaf (ZERO_HASH when none); used when hashing leaves.                       |
+| nonExistenceValue | bytes32   | The value proven to be absent from the tree, if `existence` is false.                             |
 
 ### LeafData
 
@@ -263,7 +267,7 @@ Parameters:
 | Name           | Type                                   | Description                                    |
 | :------------- | :------------------------------------- | :--------------------------------------------- |
 | tree           | struct IndexedMerkleTree.UintIndexedMT | self.                                          |
-| hashFunctions_ | struct IndexedMerkleTree.HashFunctions | The hash function container (hash2 and hash4). |
+| hashFunctions_ | struct IndexedMerkleTree.HashFunctions | The hash function container (hash2 and hash5). |
 
 ### add
 
@@ -658,7 +662,7 @@ Parameters:
 | Name           | Type                                      | Description                                    |
 | :------------- | :---------------------------------------- | :--------------------------------------------- |
 | tree           | struct IndexedMerkleTree.Bytes32IndexedMT | self.                                          |
-| hashFunctions_ | struct IndexedMerkleTree.HashFunctions    | The hash function container (hash2 and hash4). |
+| hashFunctions_ | struct IndexedMerkleTree.HashFunctions    | The hash function container (hash2 and hash5). |
 
 ### add
 
@@ -1001,7 +1005,7 @@ Parameters:
 | Name           | Type                                      | Description                                    |
 | :------------- | :---------------------------------------- | :--------------------------------------------- |
 | tree           | struct IndexedMerkleTree.AddressIndexedMT | self.                                          |
-| hashFunctions_ | struct IndexedMerkleTree.HashFunctions    | The hash function container (hash2 and hash4). |
+| hashFunctions_ | struct IndexedMerkleTree.HashFunctions    | The hash function container (hash2 and hash5). |
 
 ### add
 

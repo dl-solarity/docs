@@ -34,6 +34,13 @@ struct APoolContractsRegistryStorage {
 
 ## Errors info
 
+### InvalidImplementations
+
+```solidity
+error InvalidImplementations()
+```
+
+
 ### NoMappingExists
 
 ```solidity

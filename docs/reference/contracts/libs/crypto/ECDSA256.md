@@ -12,6 +12,9 @@ Cryptography module
 
 This library provides functionality for ECDSA verification over any 256-bit curve.
 
+P-256 signatures are verified via the EIP-7951 precompile if present, falling back to the Solidity implementation.
+The precompile presence is checked with a known-valid signature of the generator public key (`h = 1`, `k = 2`).
+
 For more information, please refer to the OpenZeppelin documentation.
 ## Errors info
 

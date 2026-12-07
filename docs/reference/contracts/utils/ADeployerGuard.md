@@ -23,7 +23,7 @@ contract ProtectedERC20 is ADeployerGuard, ERC20 {
 
     function __ProtectedERC20_init(
         string memory name_,
-        string memory symbol_,
+        string memory symbol_
     ) external initializer onlyDeployer {
         __ERC20_init(name_, symbol_);
     }
